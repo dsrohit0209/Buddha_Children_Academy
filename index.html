@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buddha Children Academy — Mindful Early Childhood Learning</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load rounded, accessible Google Fonts: Fredoka for friendly headings and Inter for crisp body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind theme with soothing early-childhood palette and rounded typography
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            creamDark: '#F1EADF',
+            sage: {
+              50: '#F2F7F4',
+              100: '#E1ECE5',
+              200: '#C3D9CC',
+              500: '#5A8F73',
+              600: '#3F6E56',
+              700: '#2D5240',
+              800: '#1F3A2D',
+            },
+            terracotta: {
+              100: '#FCECE5',
+              200: '#F8D4C4',
+              500: '#D47A5A',
+              600: '#BA6041',
+            },
+            amberSoft: {
+              100: '#FEF5E4',
+              200: '#FDE6BC',
+              500: '#D99B38',
+              600: '#B57B1E',
+            }
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(45, 82, 64, 0.12)',
+            card: '0 6px 20px -6px rgba(45, 82, 64, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Ensure base font and gentle selection highlight */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF6F0;
+      color: #1F3A2D;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    /* Smooth accordion panel transition */
+    .accordion-content {
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-cream text-sage-800 antialiased selection:bg-terracotta-200 selection:text-sage-800">
+
+  <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+  <header id="top" class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sage-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Name -->
+        <a href="#home" class="flex items-center gap-3 group rounded-2xl focus:outline-none focus:ring-2 focus:ring-sage-500">
+          <div class="w-11 h-11 rounded-2xl bg-sage-600 text-cream flex items-center justify-center shadow-card group-hover:bg-sage-700 transition">
+            <!-- Custom Lotus / Mindful Sprout SVG Mark -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3c-2.5 3.5-4 6.5-4 9a4 4 0 0 0 8 0c0-2.5-1.5-5.5-4-9Z" />
+              <path d="M4.5 13.5c2.5-.5 5 .5 7.5 2.5" />
+              <path d="M19.5 13.5c-2.5-.5-5 .5-7.5 2.5" />
+              <path d="M6 18c4 2 8 2 12 0" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-lg sm:text-xl font-semibold text-sage-800 block leading-tight">
+              Buddha Children Academy
+            </span>
+            <span class="text-xs text-sage-600 font-medium hidden sm:block">
+              Mindful Early Learning • Ages 18m–5y
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-sage-700" aria-label="Primary Navigation">
+          <a href="#home" class="hover:text-terracotta-600 transition py-2">Home</a>
+          <a href="#philosophy" class="hover:text-terracotta-600 transition py-2">Philosophy &amp; Programs</a>
+          <a href="#rhythm" class="hover:text-terracotta-600 transition py-2">Daily Rhythm</a>
+          <a href="#admissions" class="hover:text-terracotta-600 transition py-2">Admissions</a>
+          <a href="#contact" class="hover:text-terracotta-600 transition py-2">Contact</a>
+        </nav>
+
+        <!-- Header CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#admissions" data-preset-type="Campus Tour" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-card transition transform hover:-translate-y-0.5">
+            Book a Tour
+          </a>
+          <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation menu" class="lg:hidden p-2.5 rounded-xl bg-sage-100 text-sage-800 hover:bg-sage-200 transition">
+            <!-- Hamburger Icon -->
+            <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <!-- Close Icon -->
+            <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-5 pt-2 border-t border-sage-200/70 space-y-1">
+        <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-sage-800 hover:bg-sage-100">Home</a>
+        <a href="#philosophy" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-sage-800 hover:bg-sage-100">Philosophy &amp; Programs</a>
+        <a href="#rhythm" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-sage-800 hover:bg-sage-100">Daily Rhythm</a>
+        <a href="#admissions" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-sage-800 hover:bg-sage-100">Admissions</a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-sage-800 hover:bg-sage-100">Contact</a>
+        <div class="pt-2 px-2">
+          <a href="#admissions" data-preset-type="Application" class="mobile-nav-link w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-card">
+            Apply Now / Book a Tour
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <!-- Decorative organic shapes in soft sage and warm amber -->
+      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-sage-100/80 blur-2xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-0 -left-20 w-72 h-72 rounded-full bg-amberSoft-100/90 blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left Column -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-sage-700 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+              <span>Gentle Beginnings • Mindful Early Childhood Sanctuary</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-sage-800 tracking-tight leading-[1.12]">
+              Where Curiosity Blossoms in <span class="text-terracotta-600">Kindness</span> &amp; Calm Play
+            </h1>
+
+            <p class="text-base sm:text-lg text-sage-700/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              At Buddha Children Academy, every child is welcomed as a whole, capable soul. Through unhurried rhythms, sensory nature discovery, and gentle emotional guidance, young learners grow confident, compassionate, and joyful.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#admissions" data-preset-type="Campus Tour" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-base shadow-soft transition transform hover:-translate-y-0.5">
+                <span>Schedule a Campus Visit</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#programs" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-sage-50 text-sage-800 border border-sage-200 font-semibold text-base shadow-card transition">
+                <span>Explore Programs</span>
+              </a>
+            </div>
+
+            <!-- Trust Highlights -->
+            <div class="pt-4 grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto lg:mx-0 border-t border-sage-200/80">
+              <div class="text-center lg:text-left">
+                <div class="font-display text-xl sm:text-2xl font-semibold text-sage-700">1 : 5</div>
+                <div class="text-xs sm:text-sm text-sage-600">Nurturing Educator Ratio</div>
+              </div>
+              <div class="text-center lg:text-left">
+                <div class="font-display text-xl sm:text-2xl font-semibold text-terracotta-600">Daily</div>
+                <div class="text-xs sm:text-sm text-sage-600">Garden &amp; Outdoor Play</div>
+              </div>
+              <div class="text-center lg:text-left">
+                <div class="font-display text-xl sm:text-2xl font-semibold text-amberSoft-600">Whole-Child</div>
+                <div class="text-xs sm:text-sm text-sage-600">Mindful &amp; Play-Led</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-white p-4 sm:p-5 shadow-soft border border-sage-200/70">
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-sage-100">
+                <img
+                  src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80"
+                  alt="Children engaged in calm wooden block and sensory play in a sunlit classroom"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/E1ECE5/2D5240?text=Mindful+Early+Learning';"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute bottom-3 left-3 right-3 bg-cream/95 backdrop-blur-sm rounded-2xl p-3.5 border border-sage-200/70 flex items-center justify-between gap-3">
+                  <div>
+                    <p class="font-display text-sm font-semibold text-sage-800">Morning Breath &amp; Gratitude Circle</p>
+                    <p class="text-xs text-sage-600">Starting each day with calm focus &amp; warmth</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold shrink-0">
+                    9:00 AM
+                  </span>
+                </div>
+              </div>
+
+              <!-- Warm Welcome Note inside card -->
+              <div class="mt-4 p-4 rounded-2xl bg-cream border border-sage-200/60 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="font-display text-sm font-semibold text-sage-800">A Safe Haven for Little Hearts</h2>
+                  <p class="text-xs sm:text-sm text-sage-700/85 mt-0.5 leading-relaxed">
+                    Designed with natural timber, soft textiles, and open-ended materials so children feel peaceful and inspired.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PHILOSOPHY & CORE VALUES ==================== -->
+    <section id="philosophy" class="py-16 sm:py-24 bg-creamDark/60 border-y border-sage-200/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+          <span class="inline-block px-4 py-1 rounded-full bg-sage-100 text-sage-700 text-xs sm:text-sm font-semibold">
+            Our Philosophy &amp; Core Values
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-sage-800">
+            Nurturing Mindful Minds &amp; Compassionate Hearts
+          </h2>
+          <p class="text-base text-sage-700/90 leading-relaxed">
+            Inspired by mindful pedagogy and child-led discovery, we honor each child’s natural pace—cultivating inner calm, joyful curiosity, and deep respect for others and the earth.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Value 1: Mindful Learning -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-sage-200/70 hover:border-sage-400 transition flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-sage-800 mb-2">Mindful Learning</h3>
+            <p class="text-sm text-sage-700/85 leading-relaxed">
+              Simple breath pauses, quiet reflection corners, and unhurried transitions help young children notice their feelings and build steady attention.
+            </p>
+          </article>
+
+          <!-- Value 2: Play-Based Discovery -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-sage-200/70 hover:border-terracotta-400 transition flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-sage-800 mb-2">Play-Based Discovery</h3>
+            <p class="text-sm text-sage-700/85 leading-relaxed">
+              Hands-on exploration with natural loose parts, clay, water, and storytelling turns everyday wonder into foundational math, language, and science skills.
+            </p>
+          </article>
+
+          <!-- Value 3: Emotional Wellbeing -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-sage-200/70 hover:border-amberSoft-400 transition flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-amberSoft-100 text-amberSoft-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-sage-800 mb-2">Emotional Wellbeing</h3>
+            <p class="text-sm text-sage-700/85 leading-relaxed">
+              Warm attachment and empathetic guidance teach children to name emotions, resolve conflicts gently, and feel deeply safe and valued.
+            </p>
+          </article>
+
+          <!-- Value 4: Community Care -->
+          <article class="bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-sage-200/70 hover:border-sage-400 transition flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-sage-800 mb-2">Community Care</h3>
+            <p class="text-sm text-sage-700/85 leading-relaxed">
+              We partner closely with families and care for our shared garden, fostering kindness, generosity, and belonging across our entire school village.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. AGE-GROUPED PRE-PRIMARY PROGRAMS ==================== -->
+    <section id="programs" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block px-4 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs sm:text-sm font-semibold">
+              Age-Grouped Learning Spaces
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-sage-800">
+              Programs Designed for Every Stage
+            </h2>
+            <p class="text-base text-sage-700/90">
+              Select a stage below to explore how our classrooms adapt to your child’s developmental milestones, curiosity, and readiness.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Program Tabs -->
+        <div role="tablist" aria-label="Pre-primary programs" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+          <button
+            role="tab"
+            id="tab-sprouts"
+            aria-selected="true"
+            aria-controls="panel-sprouts"
+            data-program-key="sprouts"
+            class="program-tab text-left p-5 rounded-2xl border-2 border-sage-600 bg-sage-600 text-white shadow-card transition cursor-pointer"
+          >
+            <span class="text-xs font-semibold uppercase tracking-wider opacity-90 block">Ages 18m – 2.5y</span>
+            <span class="font-display text-xl font-semibold block mt-0.5">Little Sprouts</span>
+            <span class="text-xs sm:text-sm opacity-90 mt-1 block">Warmth, trust &amp; gentle sensory play</span>
+          </button>
+
+          <button
+            role="tab"
+            id="tab-explorers"
+            aria-selected="false"
+            aria-controls="panel-explorers"
+            data-program-key="explorers"
+            class="program-tab text-left p-5 rounded-2xl border-2 border-sage-200 bg-white text-sage-800 hover:border-sage-400 transition cursor-pointer"
+          >
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-600 block">Ages 2.5y – 4y</span>
+            <span class="font-display text-xl font-semibold block mt-0.5">Mindful Explorers</span>
+            <span class="text-xs sm:text-sm text-sage-600 mt-1 block">Language, friendship &amp; nature inquiry</span>
+          </button>
+
+          <button
+            role="tab"
+            id="tab-readiness"
+            aria-selected="false"
+            aria-controls="panel-readiness"
+            data-program-key="readiness"
+            class="program-tab text-left p-5 rounded-2xl border-2 border-sage-200 bg-white text-sage-800 hover:border-sage-400 transition cursor-pointer"
+          >
+            <span class="text-xs font-semibold uppercase tracking-wider text-amberSoft-600 block">Ages 4y – 5y</span>
+            <span class="font-display text-xl font-semibold block mt-0.5">Kindergarten Readiness</span>
+            <span class="text-xs sm:text-sm text-sage-600 mt-1 block">Confidence, early literacy &amp; collaborative projects</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Program Detail Panel (Populated & updated via JS for rich interactivity) -->
+        <div id="programDetailPanel" class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-sage-200/80">
+          <!-- Default content rendered immediately for immediate readability & SEO -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sage-100">
+                <img
+                  id="programImage"
+                  src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80"
+                  alt="Toddler in Little Sprouts playing gently with natural blocks"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/E1ECE5/2D5240?text=Little+Sprouts';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="programAgeBadge" class="px-3.5 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold">
+                  Ages 18 Months – 2.5 Years
+                </span>
+                <span id="programScheduleBadge" class="px-3.5 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-semibold">
+                  Half-Day (8:30 AM – 12:30 PM) or Full-Day (8:30 AM – 3:30 PM)
+                </span>
+              </div>
+
+              <h3 id="programTitle" class="font-display text-2xl sm:text-3xl font-semibold text-sage-800">
+                Little Sprouts — Toddlers
+              </h3>
+
+              <p id="programDescription" class="text-sm sm:text-base text-sage-700/90 leading-relaxed">
+                Designed for first steps away from home, Little Sprouts offers a calm, predictable rhythm where toddlers build secure bonds, explore rich textures, and practice early words through songs, fingerplays, and gentle movement.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1" id="programFocusList">
+                <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-cream">
+                  <span class="w-5 h-5 rounded-full bg-sage-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sm text-sage-800 font-medium">Gentle settling-in &amp; consistent caregivers</span>
+                </div>
+                <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-cream">
+                  <span class="w-5 h-5 rounded-full bg-sage-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sm text-sage-800 font-medium">Sensory baskets, water play &amp; soft climbing</span>
+                </div>
+                <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-cream">
+                  <span class="w-5 h-5 rounded-full bg-sage-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sm text-sage-800 font-medium">Songs, rhymes &amp; expressive vocabulary</span>
+                </div>
+                <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-cream">
+                  <span class="w-5 h-5 rounded-full bg-sage-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span class="text-sm text-sage-800 font-medium">Restorative afternoon nap &amp; quiet tuck-in</span>
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <a
+                  id="programEnrollBtn"
+                  href="#admissions"
+                  data-preset-program="Little Sprouts (18m–2.5y)"
+                  class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-card transition"
+                >
+                  <span>Inquire About Little Sprouts</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DAILY RHYTHM SCHEDULE ==================== -->
+    <section id="rhythm" class="py-16 sm:py-24 bg-sage-50/80 border-y border-sage-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <span class="inline-block px-4 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs sm:text-sm font-semibold">
+            Predictable &amp; Soothing Flow
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-sage-800">
+            Our Daily Rhythm
+          </h2>
+          <p class="text-base text-sage-700/90">
+            A gentle balance of active discovery, quiet stillness, nourishing food, and creative expression helps children feel anchored throughout the day.
+          </p>
+        </div>
+
+        <!-- Visual Schedule Timeline -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-5">
+          <!-- Step 1 -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-sage-200/70 relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-bold">8:30 – 9:30 AM</span>
+                <span class="text-2xl" aria-hidden="true">☀️</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-sage-800 mb-2">Morning Circle</h3>
+              <p class="text-sm text-sage-700/85 leading-relaxed">
+                Warm greetings, mindful breathing chime, seasonal songs, and setting a kind intention for the day together.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sage-100 text-xs font-medium text-sage-600">
+              Connection &amp; Calm Focus
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-sage-200/70 relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">9:30 – 11:00 AM</span>
+                <span class="text-2xl" aria-hidden="true">🌿</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-sage-800 mb-2">Sensory &amp; Outdoor Play</h3>
+              <p class="text-sm text-sage-700/85 leading-relaxed">
+                Garden watering, mud kitchen exploration, balance paths, and tactile sensory stations in fresh air.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sage-100 text-xs font-medium text-sage-600">
+              Gross Motor &amp; Nature
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-sage-200/70 relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-bold">11:00 – 11:45 AM</span>
+                <span class="text-2xl" aria-hidden="true">📖</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-sage-800 mb-2">Story &amp; Mindfulness</h3>
+              <p class="text-sm text-sage-700/85 leading-relaxed">
+                Interactive picture books, puppet tales on compassion, and guided belly-breathing or body awareness games.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sage-100 text-xs font-medium text-sage-600">
+              Language &amp; Inner Stillness
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-sage-200/70 relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-amberSoft-100 text-amberSoft-600 text-xs font-bold">11:45 AM – 2:00 PM</span>
+                <span class="text-2xl" aria-hidden="true">🥣</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-sage-800 mb-2">Snack &amp; Rest</h3>
+              <p class="text-sm text-sage-700/85 leading-relaxed">
+                Wholesome family-style lunch and fruit snack followed by cozy rest mats, soft music, or quiet reading.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sage-100 text-xs font-medium text-sage-600">
+              Nourishment &amp; Recovery
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-sage-200/70 relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">2:00 – 3:30 PM</span>
+                <span class="text-2xl" aria-hidden="true">🎨</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-sage-800 mb-2">Creative Arts</h3>
+              <p class="text-sm text-sage-700/85 leading-relaxed">
+                Watercolor painting, beeswax modeling, collage, and collaborative building before a warm afternoon goodbye.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sage-100 text-xs font-medium text-sage-600">
+              Self-Expression &amp; Joy
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ADMISSIONS & CAMPUS TOUR FORM ==================== -->
+    <section id="admissions" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="inline-block px-4 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs sm:text-sm font-semibold">
+              Admissions &amp; Campus Tours
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-sage-800">
+              Come Walk Our Garden &amp; Meet Our Educators
+            </h2>
+            <p class="text-base text-sage-700/90 leading-relaxed">
+              We invite parents and caregivers to visit our classrooms when children are learning, ask questions unhurriedly, and see how our mindful environment feels in person.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white border border-sage-200/80 shadow-card flex items-start gap-3.5">
+                <span class="w-8 h-8 rounded-xl bg-sage-100 text-sage-700 font-display font-semibold flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h3 class="font-display text-base font-semibold text-sage-800">Book a Private or Small-Group Tour</h3>
+                  <p class="text-sm text-sage-700/80">Morning tours let you observe our calm rhythm and classroom spaces.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-sage-200/80 shadow-card flex items-start gap-3.5">
+                <span class="w-8 h-8 rounded-xl bg-terracotta-100 text-terracotta-600 font-display font-semibold flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h3 class="font-display text-base font-semibold text-sage-800">Family Conversation &amp; Child Play Visit</h3>
+                  <p class="text-sm text-sage-700/80">We get to know your child’s comfort needs, interests, and routines.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-sage-200/80 shadow-card flex items-start gap-3.5">
+                <span class="w-8 h-8 rounded-xl bg-amberSoft-100 text-amberSoft-600 font-display font-semibold flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h3 class="font-display text-base font-semibold text-sage-800">Gentle Transition &amp; Enrollment</h3>
+                  <p class="text-sm text-sage-700/80">Gradual settling-in days ensure a peaceful start for both child and family.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Form Card -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-sage-200/80">
+              <form id="tourForm" novalidate class="space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sage-100">
+                  <h3 class="font-display text-2xl font-semibold text-sage-800">Request a Tour or Application</h3>
+                  <span class="text-xs font-medium text-sage-600">Rolling admissions open</span>
+                </div>
+
+                <!-- Request Type Toggle -->
+                <div>
+                  <label class="block text-sm font-semibold text-sage-800 mb-2">How would you like to begin?</label>
+                  <div class="grid grid-cols-2 gap-3">
+                    <button type="button" data-request-type="Campus Tour" class="request-type-btn py-2.5 px-4 rounded-xl border-2 border-sage-600 bg-sage-50 text-sage-800 font-semibold text-sm transition cursor-pointer">
+                      Book a Campus Tour
+                    </button>
+                    <button type="button" data-request-type="Application" class="request-type-btn py-2.5 px-4 rounded-xl border-2 border-sage-200 bg-white text-sage-700 font-semibold text-sm hover:border-sage-400 transition cursor-pointer">
+                      Apply for Enrollment
+                    </button>
+                  </div>
+                  <input type="hidden" id="requestType" name="requestType" value="Campus Tour" />
+                </div>
+
+                <!-- Program Selection & Preferred Date/Time -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="programSelect" class="block text-sm font-semibold text-sage-800 mb-1.5">
+                      Program <span class="text-terracotta-600">*</span>
+                    </label>
+                    <select id="programSelect" name="program" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white transition">
+                      <option value="Little Sprouts (18m–2.5y)">Little Sprouts (Ages 18m – 2.5y)</option>
+                      <option value="Mindful Explorers (2.5y–4y)">Mindful Explorers (Ages 2.5y – 4y)</option>
+                      <option value="Kindergarten Readiness (4y–5y)">Kindergarten Readiness (Ages 4y – 5y)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="visitDate" class="block text-sm font-semibold text-sage-800 mb-1.5">
+                      Preferred Visit Date <span class="text-terracotta-600">*</span>
+                    </label>
+                    <input type="date" id="visitDate" name="visitDate" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white transition" />
+                  </div>
+                </div>
+
+                <!-- Time Slot Selection -->
+                <div>
+                  <label for="timeSlot" class="block text-sm font-semibold text-sage-800 mb-1.5">
+                    Preferred Time Slot <span class="text-terracotta-600">*</span>
+                  </label>
+                  <select id="timeSlot" name="timeSlot" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white transition">
+                    <option value="Morning Rhythm Tour (9:00 AM – 10:00 AM)">Morning Rhythm Tour (9:00 AM – 10:00 AM)</option>
+                    <option value="Mid-Morning Garden Visit (10:15 AM – 11:15 AM)">Mid-Morning Garden Visit (10:15 AM – 11:15 AM)</option>
+                    <option value="Afternoon Family Chat (2:15 PM – 3:15 PM)">Afternoon Family Chat (2:15 PM – 3:15 PM)</option>
+                  </select>
+                </div>
+
+                <!-- Child Name & Age -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="childName" class="block text-sm font-semibold text-sage-800 mb-1.5">
+                      Child’s Name <span class="text-terracotta-600">*</span>
+                    </label>
+                    <input type="text" id="childName" name="childName" required placeholder="e.g., Maya" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 text-sage-800 placeholder:text-sage-600/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white transition" />
+                  </div>
+                  <div>
+                    <label for="childAge" class="block text-sm font-semibold text-sage-800 mb-1.5">
+                      Child’s Current Age <span class="text-terracotta-600">*</span>
+                    </label>
+                    <input type="text" id="childAge" name="childAge" required placeholder="e.g., 2 years 4 months" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 text-sage-800 placeholder:text-sage-600/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white transition" />
+                  </div>
+                </div>
+
+                <!-- Parent Name, Email & Phone -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label for="parentName" class="block text-sm font-semibold text-sage-800 mb-1.5">
+                      Parent / Guardian <span class="text-terracotta-600">*</span>
+                    </label>
+                    <input type="text" id="parentName" name="parentName" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 text-sage-800 placeholder:text-sage-600/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white transition" />
+                  </div>
+                  <div>
+                    <label for="parentEmail" class="block text-sm font-semibold text-sage-800 mb-1.5">
+                      Email Address <span class="text-terracotta-600">*</span>
+                    </label>
+                    <input type="email" id="parentEmail" name="parentEmail" required placeholder="parent@example.com" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 text-sage-800 placeholder:text-sage-600/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white transition" />
+                  </div>
+                  <div>
+                    <label for="parentPhone" class="block text-sm font-semibold text-sage-800 mb-1.5">
+                      Phone Number <span class="text-terracotta-600">*</span>
+                    </label>
+                    <input type="tel" id="parentPhone" name="parentPhone" required placeholder="(555) 234-5678" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 text-sage-800 placeholder:text-sage-600/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white transition" />
+                  </div>
+                </div>
+
+                <!-- Optional Notes -->
+                <div>
+                  <label for="notes" class="block text-sm font-semibold text-sage-800 mb-1.5">
+                    Anything You’d Like Us to Know? (Optional)
+                  </label>
+                  <textarea id="notes" name="notes" rows="3" placeholder="Share your child’s favorite activities, comfort cues, or questions about our programs..." class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 text-sage-800 placeholder:text-sage-600/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:bg-white transition"></textarea>
+                </div>
+
+                <!-- Validation Error Message Box (Non-alert feedback) -->
+                <div id="formErrorBox" role="alert" class="hidden p-4 rounded-2xl bg-terracotta-100 border border-terracotta-200 text-terracotta-600 text-sm font-medium"></div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-base shadow-soft transition transform hover:-translate-y-0.5 cursor-pointer">
+                  Submit Request
+                </button>
+              </form>
+
+              <!-- Instant Confirmation Message Box (Hidden until valid submission) -->
+              <div id="formConfirmation" class="hidden text-center py-6 space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center mx-auto">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-2xl font-semibold text-sage-800">We’ve Received Your Request!</h3>
+                <p id="confirmationSummary" class="text-sm sm:text-base text-sage-700/90 max-w-lg mx-auto leading-relaxed"></p>
+                <div class="pt-2">
+                  <button type="button" id="resetFormBtn" class="px-6 py-2.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 font-semibold text-sm transition cursor-pointer">
+                    Submit Another Inquiry
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. PARENT FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-creamDark/60 border-t border-sage-200/60">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 space-y-2">
+          <span class="inline-block px-4 py-1 rounded-full bg-sage-100 text-sage-700 text-xs sm:text-sm font-semibold">
+            Common Questions
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-sage-800">
+            Parent Frequently Asked Questions
+          </h2>
+          <p class="text-sm sm:text-base text-sage-700/90">
+            Thoughtful answers to help your family feel confident from day one.
+          </p>
+        </div>
+
+        <div class="space-y-3.5" id="faqAccordion">
+          <!-- FAQ Item 1 -->
+          <div class="faq-item bg-white rounded-2xl border border-sage-200/80 shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sage-50/60 transition cursor-pointer">
+              <span class="font-display text-base sm:text-lg font-semibold text-sage-800">
+                How do you support children who feel shy or anxious during drop-off?
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 font-bold transition-transform">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm sm:text-base text-sage-700/90 leading-relaxed border-t border-sage-100 pt-3">
+              We never rush goodbyes. Each child has a consistent primary educator who welcomes them at eye level, offers a calm sensory activity or comfort item, and sends reassuring updates to parents as their child settles into play.
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="faq-item bg-white rounded-2xl border border-sage-200/80 shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sage-50/60 transition cursor-pointer">
+              <span class="font-display text-base sm:text-lg font-semibold text-sage-800">
+                What does “mindful learning” look like for toddlers and preschoolers?
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 font-bold transition-transform">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm sm:text-base text-sage-700/90 leading-relaxed border-t border-sage-100 pt-3">
+              Mindfulness at Buddha Children Academy is gentle, playful, and age-appropriate—such as listening to a soft chime, blowing bubbles to practice slow breaths, noticing wind in the leaves, and learning kind words when sharing materials.
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="faq-item bg-white rounded-2xl border border-sage-200/80 shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sage-50/60 transition cursor-pointer">
+              <span class="font-display text-base sm:text-lg font-semibold text-sage-800">
+                Are snacks and meals provided, and how are allergies handled?
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 font-bold transition-transform">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm sm:text-base text-sage-700/90 leading-relaxed border-t border-sage-100 pt-3">
+              We serve wholesome, seasonal morning and afternoon snacks (and offer optional balanced lunches). We maintain a strict nut-aware campus and create individualized allergy care plans in partnership with parents and pediatricians.
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div class="faq-item bg-white rounded-2xl border border-sage-200/80 shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sage-50/60 transition cursor-pointer">
+              <span class="font-display text-base sm:text-lg font-semibold text-sage-800">
+                Do children in Kindergarten Readiness still learn through play?
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 font-bold transition-transform">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm sm:text-base text-sage-700/90 leading-relaxed border-t border-sage-100 pt-3">
+              Yes! Play remains at the heart of learning. Four- and five-year-olds build pre-reading, phonemic awareness, counting, pattern recognition, and cooperative problem-solving through rich projects, storytelling, and hands-on inquiry.
+            </div>
+          </div>
+
+          <!-- FAQ Item 5 -->
+          <div class="faq-item bg-white rounded-2xl border border-sage-200/80 shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sage-50/60 transition cursor-pointer">
+              <span class="font-display text-base sm:text-lg font-semibold text-sage-800">
+                What are your campus hours and half-day / full-day options?
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 font-bold transition-transform">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm sm:text-base text-sage-700/90 leading-relaxed border-t border-sage-100 pt-3">
+              Our campus is open Monday through Friday from 8:00 AM to 4:00 PM. Families can choose half-day morning attendance (8:30 AM – 12:30 PM) or full-day attendance (8:30 AM – 3:30 PM), with flexible early drop-off and late pick-up upon request.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. WELCOMING FOOTER ==================== -->
+  <footer id="contact" class="bg-sage-800 text-cream pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-sage-700">
+        <!-- Brand & Mission -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sage-600 text-cream flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c-2.5 3.5-4 6.5-4 9a4 4 0 0 0 8 0c0-2.5-1.5-5.5-4-9Z" />
+                <path d="M4.5 13.5c2.5-.5 5 .5 7.5 2.5" />
+                <path d="M19.5 13.5c-2.5-.5-5 .5-7.5 2.5" />
+                <path d="M6 18c4 2 8 2 12 0" />
+              </svg>
+            </div>
+            <span class="font-display text-lg font-semibold text-white">Buddha Children Academy</span>
+          </div>
+          <p class="text-sm text-sage-200 leading-relaxed">
+            A calm, joyful pre-primary sanctuary cultivating mindfulness, curiosity, kindness, and whole-child growth.
+          </p>
+        </div>
+
+        <!-- Campus Hours -->
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-semibold text-amberSoft-200">Campus Hours</h3>
+          <ul class="space-y-2 text-sm text-sage-100">
+            <li class="flex justify-between gap-2">
+              <span>Monday – Friday:</span>
+              <span class="font-medium">8:00 AM – 4:00 PM</span>
+            </li>
+            <li class="flex justify-between gap-2">
+              <span>Morning Program:</span>
+              <span class="font-medium">8:30 AM – 12:30 PM</span>
+            </li>
+            <li class="flex justify-between gap-2">
+              <span>Full-Day Program:</span>
+              <span class="font-medium">8:30 AM – 3:30 PM</span>
+            </li>
+            <li class="flex justify-between gap-2 text-sage-200/80">
+              <span>Weekends:</span>
+              <span>Closed for Family Rest</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-semibold text-amberSoft-200">Contact Us</h3>
+          <ul class="space-y-2.5 text-sm text-sage-100">
+            <li>428 Lotus Garden Lane, Suite B<br /><span class="text-sage-200/80">Sunnyvale Grove, CA 94086</span></li>
+            <li>
+              <a href="tel:+15550194820" class="hover:text-amberSoft-200 transition">(555) 019-4820</a>
+            </li>
+            <li>
+              <a href="mailto:hello@buddhachildrenacademy.org" class="hover:text-amberSoft-200 transition break-all">
+                hello@buddhachildrenacademy.org
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-semibold text-amberSoft-200">Quick Links</h3>
+          <ul class="space-y-2 text-sm text-sage-100">
+            <li><a href="#home" class="hover:text-amberSoft-200 transition">Home</a></li>
+            <li><a href="#philosophy" class="hover:text-amberSoft-200 transition">Philosophy &amp; Core Values</a></li>
+            <li><a href="#programs" class="hover:text-amberSoft-200 transition">Pre-Primary Programs</a></li>
+            <li><a href="#rhythm" class="hover:text-amberSoft-200 transition">Daily Rhythm</a></li>
+            <li><a href="#admissions" class="hover:text-amberSoft-200 transition">Admissions &amp; Campus Tour</a></li>
+            <li><a href="#faq" class="hover:text-amberSoft-200 transition">Parent FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage-200/80">
+        <p>&copy; <span id="copyrightYear">2026</span> Buddha Children Academy. All rights reserved.</p>
+        <p>Cultivating peace, play, and kindness in early childhood.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current copyright year safely
+      const yearEl = document.getElementById('copyrightYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // 1. Mobile Navigation Drawer Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+      const closeIcon = document.getElementById('closeIcon');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMobileMenuState(isOpen) {
+        if (!mobileMenu || !mobileMenuBtn || !hamburgerIcon || !closeIcon) return;
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        hamburgerIcon.classList.toggle('hidden', isOpen);
+        closeIcon.classList.toggle('hidden', !isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isCurrentlyExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          setMobileMenuState(!isCurrentlyExpanded);
+        });
+      }
+
+      mobileNavLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenuState(false);
+        });
+      });
+
+      // 2. Age-Grouped Pre-Primary Programs Interactive Data & Tabs
+      const programsData = {
+        sprouts: {
+          key: 'sprouts',
+          selectValue: 'Little Sprouts (18m–2.5y)',
+          title: 'Little Sprouts — Toddlers',
+          ageBadge: 'Ages 18 Months – 2.5 Years',
+          scheduleBadge: 'Half-Day (8:30 AM – 12:30 PM) or Full-Day (8:30 AM – 3:30 PM)',
+          description:
+            'Designed for first steps away from home, Little Sprouts offers a calm, predictable rhythm where toddlers build secure bonds, explore rich textures, and practice early words through songs, fingerplays, and gentle movement.',
+          image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80',
+          imageAlt: 'Toddler in Little Sprouts playing gently with natural blocks',
+          fallback: 'https://placehold.co/800x600/E1ECE5/2D5240?text=Little+Sprouts',
+          ctaLabel: 'Inquire About Little Sprouts',
+          focusAreas: [
+            'Gentle settling-in & consistent caregivers',
+            'Sensory baskets, water play & soft climbing',
+            'Songs, rhymes & expressive vocabulary',
+            'Restorative afternoon nap & quiet tuck-in'
+          ]
+        },
+        explorers: {
+          key: 'explorers',
+          selectValue: 'Mindful Explorers (2.5y–4y)',
+          title: 'Mindful Explorers — Pre-K',
+          ageBadge: 'Ages 2.5 – 4 Years',
+          scheduleBadge: 'Half-Day (8:30 AM – 12:30 PM) or Full-Day (8:30 AM – 3:30 PM)',
+          description:
+            'Curious minds thrive as they experiment, ask “why,” and form friendships. Mindful Explorers blends open-ended studio arts, garden discovery, and gentle social problem-solving in a supportive community.',
+          image: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80',
+          imageAlt: 'Preschoolers in Mindful Explorers sharing creative play together',
+          fallback: 'https://placehold.co/800x600/FCECE5/BA6041?text=Mindful+Explorers',
+          ctaLabel: 'Inquire About Mindful Explorers',
+          focusAreas: [
+            'Turn-taking, empathy & peaceful conflict tools',
+            'Garden tending, nature walks & seasonal inquiry',
+            'Storytelling circles, vocabulary & emergent math',
+            'Painting, clay modeling & imaginative role-play'
+          ]
+        },
+        readiness: {
+          key: 'readiness',
+          selectValue: 'Kindergarten Readiness (4y–5y)',
+          title: 'Kindergarten Readiness — Older Pre-K',
+          ageBadge: 'Ages 4 – 5 Years',
+          scheduleBadge: 'Full-Day Recommended (8:30 AM – 3:30 PM)',
+          description:
+            'We prepare older preschoolers for kindergarten without pressure or worksheets—cultivating self-regulation, phonemic awareness, early numeracy, fine-motor coordination, and joyful group collaboration.',
+          image: 'https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=800&q=80',
+          imageAlt: 'Kindergarten readiness learners exploring hands-on activities',
+          fallback: 'https://placehold.co/800x600/FEF5E4/B57B1E?text=Kindergarten+Readiness',
+          ctaLabel: 'Inquire About Kindergarten Readiness',
+          focusAreas: [
+            'Letter sounds, rhyming, narrative & early writing',
+            'Counting, sorting, measurement & spatial patterns',
+            'Independent self-care, focus & mindful calm-down',
+            'Collaborative group projects & leadership habits'
+          ]
+        }
+      };
+
+      const programTabs = document.querySelectorAll('.program-tab');
+      const programImage = document.getElementById('programImage');
+      const programAgeBadge = document.getElementById('programAgeBadge');
+      const programScheduleBadge = document.getElementById('programScheduleBadge');
+      const programTitle = document.getElementById('programTitle');
+      const programDescription = document.getElementById('programDescription');
+      const programFocusList = document.getElementById('programFocusList');
+      const programEnrollBtn = document.getElementById('programEnrollBtn');
+      const programSelect = document.getElementById('programSelect');
+
+      function activateProgramTab(key) {
+        const data = programsData[key];
+        if (!data) return;
+
+        programTabs.forEach(function (tab) {
+          const isSelected = tab.getAttribute('data-program-key') === key;
+          tab.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            tab.className = 'program-tab text-left p-5 rounded-2xl border-2 border-sage-600 bg-sage-600 text-white shadow-card transition cursor-pointer';
+          } else {
+            tab.className = 'program-tab text-left p-5 rounded-2xl border-2 border-sage-200 bg-white text-sage-800 hover:border-sage-400 transition cursor-pointer';
+          }
+        });
+
+        if (programImage) {
+          programImage.src = data.image;
+          programImage.alt = data.imageAlt;
+          programImage.onerror = function () {
+            this.onerror = null;
+            this.src = data.fallback;
+          };
+        }
+        if (programAgeBadge) programAgeBadge.textContent = data.ageBadge;
+        if (programScheduleBadge) programScheduleBadge.textContent = data.scheduleBadge;
+        if (programTitle) programTitle.textContent = data.title;
+        if (programDescription) programDescription.textContent = data.description;
+
+        if (programFocusList) {
+          programFocusList.innerHTML = '';
+          data.focusAreas.forEach(function (itemText) {
+            const card = document.createElement('div');
+            card.className = 'flex items-start gap-2.5 p-3 rounded-2xl bg-cream';
+            card.innerHTML =
+              '<span class="w-5 h-5 rounded-full bg-sage-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>' +
+              '<span class="text-sm text-sage-800 font-medium"></span>';
+            card.querySelector('span:last-child').textContent = itemText;
+            programFocusList.appendChild(card);
+          });
+        }
+
+        if (programEnrollBtn) {
+          programEnrollBtn.setAttribute('data-preset-program', data.selectValue);
+          const labelSpan = programEnrollBtn.querySelector('span');
+          if (labelSpan) labelSpan.textContent = data.ctaLabel;
+        }
+      }
+
+      programTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-program-key');
+          activateProgramTab(key);
+        });
+      });
+
+      // Preset program in Admissions form when clicking program CTA
+      document.querySelectorAll('[data-preset-program]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          const presetVal = el.getAttribute('data-preset-program');
+          if (programSelect && presetVal) {
+            programSelect.value = presetVal;
+          }
+        });
+      });
+
+      // 3. Admissions & Campus Tour Form Handling
+      const tourForm = document.getElementById('tourForm');
+      const requestTypeInput = document.getElementById('requestType');
+      const requestTypeBtns = document.querySelectorAll('.request-type-btn');
+      const visitDateInput = document.getElementById('visitDate');
+      const formErrorBox = document.getElementById('formErrorBox');
+      const formConfirmation = document.getElementById('formConfirmation');
+      const confirmationSummary = document.getElementById('confirmationSummary');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      // Set minimum selectable date to today
+      if (visitDateInput) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const isoToday = `${yyyy}-${mm}-${dd}`;
+        visitDateInput.setAttribute('min', isoToday);
+        visitDateInput.value = isoToday;
+      }
+
+      function setRequestType(typeValue) {
+        if (requestTypeInput) requestTypeInput.value = typeValue;
+        requestTypeBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-request-type') === typeValue;
+          if (active) {
+            btn.className = 'request-type-btn py-2.5 px-4 rounded-xl border-2 border-sage-600 bg-sage-50 text-sage-800 font-semibold text-sm transition cursor-pointer';
+          } else {
+            btn.className = 'request-type-btn py-2.5 px-4 rounded-xl border-2 border-sage-200 bg-white text-sage-700 font-semibold text-sm hover:border-sage-400 transition cursor-pointer';
+          }
+        });
+      }
+
+      requestTypeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setRequestType(btn.getAttribute('data-request-type'));
+        });
+      });
+
+      document.querySelectorAll('[data-preset-type]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          setRequestType(el.getAttribute('data-preset-type'));
+        });
+      });
+
+      function showFormError(message) {
+        if (!formErrorBox) return;
+        formErrorBox.textContent = message;
+        formErrorBox.classList.remove('hidden');
+      }
+
+      function hideFormError() {
+        if (!formErrorBox) return;
+        formErrorBox.textContent = '';
+        formErrorBox.classList.add('hidden');
+      }
+
+      if (tourForm) {
+        tourForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          hideFormError();
+
+          try {
+            const reqType = (requestTypeInput && requestTypeInput.value) || 'Campus Tour';
+            const programVal = programSelect ? programSelect.value.trim() : '';
+            const dateVal = visitDateInput ? visitDateInput.value.trim() : '';
+            const timeVal = document.getElementById('timeSlot').value.trim();
+            const childNameVal = document.getElementById('childName').value.trim();
+            const childAgeVal = document.getElementById('childAge').value.trim();
+            const parentNameVal = document.getElementById('parentName').value.trim();
+            const parentEmailVal = document.getElementById('parentEmail').value.trim();
+            const parentPhoneVal = document.getElementById('parentPhone').value.trim();
+
+            if (!childNameVal || !childAgeVal || !parentNameVal || !parentEmailVal || !parentPhoneVal || !dateVal) {
+              showFormError('Please fill out all required fields so our admissions team can reach you.');
+              return;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(parentEmailVal)) {
+              showFormError('Please enter a valid email address (for example, parent@example.com).');
+              return;
+            }
+
+            // Show warm instant confirmation
+            tourForm.classList.add('hidden');
+            if (formConfirmation && confirmationSummary) {
+              confirmationSummary.textContent =
+                `Thank you, ${parentNameVal}! Your ${reqType.toLowerCase()} request for ${childNameVal} (${childAgeVal}) in ${programVal} on ${dateVal} (${timeVal}) has been noted. We will send confirmation details to ${parentEmailVal} or call ${parentPhoneVal} shortly.`;
+              formConfirmation.classList.remove('hidden');
+            }
+          } catch (err) {
+            showFormError('Something unexpected happened while submitting your request. Please try again.');
+          }
+        });
+      }
+
+      if (resetFormBtn && tourForm && formConfirmation) {
+        resetFormBtn.addEventListener('click', function () {
+          tourForm.reset();
+          setRequestType('Campus Tour');
+          hideFormError();
+          formConfirmation.classList.add('hidden');
+          tourForm.classList.remove('hidden');
+        });
+      }
+
+      // 4. Parent FAQ Accordion
+      const faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const item = trigger.closest('.faq-item');
+          if (!item) return;
+          const panel = item.querySelector('.faq-panel');
+          const icon = trigger.querySelector('.faq-icon');
+          const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+          trigger.setAttribute('aria-expanded', String(!isExpanded));
+          if (panel) {
+            panel.classList.toggle('hidden', isExpanded);
+          }
+          if (icon) {
+            icon.textContent = isExpanded ? '+' : '−';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
